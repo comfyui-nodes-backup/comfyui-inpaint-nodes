@@ -20,7 +20,7 @@ def _add_folder_path(folder_name: str, extensions_to_register: list):
 
 _add_folder_path("inpaint", [".pt", ".pth", ".safetensors", ".patch"])
 
-from . import nodes
+from . import krea2, nodes
 
 
 class InpaintNodes(ComfyExtension):
@@ -39,6 +39,8 @@ class InpaintNodes(ComfyExtension):
             nodes.StabilizeMask,
             nodes.DenoiseToCompositingMask,
             nodes.MaskBoundingBox,
+            krea2.Krea2InpaintModelPatch,
+            krea2.TextEncodeKrea2Inpaint,
         ]
 
 

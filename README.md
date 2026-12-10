@@ -20,6 +20,34 @@ Download models from [lllyasviel/fooocus_inpaint](https://huggingface.co/lllyasv
 > Make sure to use the regular version of a checkpoint to create an inpaint model - distilled merges (Turbo, Lightning, Hyper) do not work.
 
 
+## Krea 2 Inpaint
+
+Minimal implementation of the [Krea 2 AnyPaint LoRA by yijunwang2](https://huggingface.co/yijunwang2/krea2-anypaint).
+
+### Nodes
+- **Krea 2 Inpaint Model Patch** (`INPAINT_Krea2InpaintModelPatch`): connect the
+  model after **Load LoRA**. 
+- **Text Encode Krea 2 Inpaint** (`INPAINT_TextEncodeKrea2Inpaint`): use it to
+  encode the prompt and input image.
+
+### Pre-processing
+**Expand Mask** (optional) -> **Fill Masked Area** (neutral).
+Use the pre-processed image for both the text encode input, and **VAE Encode** and
+**Set Latent Noise Mask**.
+
+See [example workflow](https://raw.githubusercontent.com/Acly/comfyui-inpaint-nodes/main/workflows/inpaint-krea2.json) for a full setup.
+
+<details>
+<summary>Workflow details</summary>
+
+![Krea 2 inpaint workflow](media/inpaint-krea.png)
+
+Model: `Load Diffusion Model` → `Load LoRA` → `Krea 2 Inpaint Model Patch` → `KSampler`
+Image: `Load Image/Mask` → `Fill Masked Area` (neutral) → `Text Encode Krea 2 Inpaint` → `KSampler`
+Latent: (reused filled image from above) → `VAE Encode` → `Set Latent Noise Mask`
+</details>
+
+
 ## Inpaint Conditioning
 
 Fooocus inpaint can be used with ComfyUI's _VAE Encode (for Inpainting)_ directly. However this does
@@ -121,6 +149,7 @@ Example workflows can be found in [workflows](workflows).
 * **[Outpaint](https://raw.githubusercontent.com/Acly/comfyui-inpaint-nodes/main/workflows/outpaint.json):** workflow for outpainting with pre-processing
 * **[Pre-process](https://raw.githubusercontent.com/Acly/comfyui-inpaint-nodes/main/workflows/inpaint-preprocess.json):** complex workflow for experimenting with pre-processors
 * **[Promptless](https://raw.githubusercontent.com/Acly/comfyui-inpaint-nodes/main/workflows/inpaint-promptless.json):** same as above but without text prompt, requires [IP-Adapter](https://github.com/cubiq/ComfyUI_IPAdapter_plus)
+* **[Krea 2](https://raw.githubusercontent.com/Acly/comfyui-inpaint-nodes/main/workflows/inpaint-krea2.json):** simple inpainting for Krea 2, also works for refinement and without prompt.
 
 
 ## Installation
@@ -147,6 +176,7 @@ pip install opencv-python
 ## Acknowledgements
 
 * Fooocus Inpaint: [lllyasviel/Fooocus](https://github.com/lllyasviel/Fooocus)
+* Krea 2 Inpaint: [yijunwang2/krea2-anypaint](https://huggingface.co/yijunwang2/krea2-anypaint)
 * LaMa: [advimman/lama](https://github.com/advimman/lama)
 * MAT: [fenglinglwb/MAT](https://github.com/fenglinglwb/MAT)
 * LaMa/MAT implementation: [chaiNNer-org/spandrel](https://github.com/chaiNNer-org/spandrel)

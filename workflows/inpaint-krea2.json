@@ -1,0 +1,866 @@
+{
+  "id": "a4420799-0af7-4b36-b481-b27ad375d59c",
+  "revision": 0,
+  "last_node_id": 785,
+  "last_link_id": 1776,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "pos": [
+        -1.520319960265951,
+        77.99999999999999
+      ],
+      "size": [
+        313.56838333302915,
+        89.953125
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            1761
+          ]
+        }
+      ],
+      "widgets_values": [
+        "krea2_turbo_int8_convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "krea2_turbo_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    {
+      "id": 2,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        666.577260335943,
+        77.99999999999999
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 1762
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            1754
+          ]
+        }
+      ],
+      "widgets_values": [
+        "krea2/krea2_anypaint_rank32.safetensors",
+        1
+      ],
+      "widgets_values_named": {
+        "lora_name": "krea2/krea2_anypaint_rank32.safetensors",
+        "strength_model": 1
+      }
+    },
+    {
+      "id": 4,
+      "type": "CLIPLoader",
+      "pos": [
+        -1.520319960265951,
+        226.03125
+      ],
+      "size": [
+        313.56838333302915,
+        117.953125
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            1743
+          ]
+        }
+      ],
+      "widgets_values": [
+        "qwen3vl_4b_fp8_scaled.safetensors",
+        "krea2",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_4b_fp8_scaled.safetensors",
+        "type": "krea2",
+        "device": "default"
+      }
+    },
+    {
+      "id": 5,
+      "type": "VAELoader",
+      "pos": [
+        -1.5203199602659652,
+        392
+      ],
+      "size": [
+        313.56838333302915,
+        69.95312499999997
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            16,
+            1744,
+            1757
+          ]
+        }
+      ],
+      "widgets_values": [
+        "qwen_image_vae.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "qwen_image_vae.safetensors"
+      }
+    },
+    {
+      "id": 10,
+      "type": "ConditioningZeroOut",
+      "pos": [
+        978.841858817533,
+        268.0234375
+      ],
+      "size": [
+        204.134765625,
+        26
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ConditioningZeroOut"
+      },
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 1776
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "type": "KSampler",
+      "pos": [
+        1299.4312619866228,
+        77.99999999999999
+      ],
+      "size": [
+        270,
+        262
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 1755
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 1775
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 13
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 1760
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "widgets_values": [
+        972318335328941,
+        "fixed",
+        8,
+        1,
+        "euler",
+        "simple",
+        1
+      ],
+      "widgets_values_named": {
+        "seed": 972318335328941,
+        "control_after_generate": "fixed",
+        "steps": 8,
+        "cfg": 1,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1
+      }
+    },
+    {
+      "id": 12,
+      "type": "VAEDecode",
+      "pos": [
+        1364.4312619866228,
+        392
+      ],
+      "size": [
+        140,
+        46
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 15
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 16
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            17
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "type": "PreviewImage",
+      "pos": [
+        1225.212945465921,
+        497.96875
+      ],
+      "size": [
+        344.2183165207018,
+        321.95628553382653
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 17
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ]
+    },
+    {
+      "id": 774,
+      "type": "INPAINT_TextEncodeKrea2Inpaint",
+      "pos": [
+        545.787109375,
+        226.03125
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "INPAINT_TextEncodeKrea2Inpaint"
+      },
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 1743
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 1747
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 1744
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            1775,
+            1776
+          ]
+        }
+      ],
+      "widgets_values": [
+        "a black bear is standing in a river bed. nature photography."
+      ],
+      "widgets_values_named": {
+        "prompt": "a black bear is standing in a river bed. nature photography."
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 775,
+      "type": "INPAINT_MaskedFill",
+      "pos": [
+        610.787109375,
+        509.96875
+      ],
+      "size": [
+        270,
+        102
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "INPAINT_MaskedFill"
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 1774
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 1764
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            1747,
+            1756
+          ]
+        }
+      ],
+      "widgets_values": [
+        "neutral",
+        7
+      ],
+      "widgets_values_named": {
+        "fill": "neutral",
+        "falloff": 7
+      }
+    },
+    {
+      "id": 776,
+      "type": "INPAINT_Krea2InpaintModelPatch",
+      "pos": [
+        978.841858817533,
+        77.99999999999999
+      ],
+      "size": [
+        278.3248046875,
+        58
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "INPAINT_Krea2InpaintModelPatch"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 1754
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            1755
+          ]
+        }
+      ],
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "kv_cache": true
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 777,
+      "type": "VAEEncode",
+      "pos": [
+        916.940824042633,
+        509.96875
+      ],
+      "size": [
+        140,
+        46
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAEEncode"
+      },
+      "inputs": [
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 1756
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 1757
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            1758
+          ]
+        }
+      ]
+    },
+    {
+      "id": 779,
+      "type": "SetLatentNoiseMask",
+      "pos": [
+        1023.512073661283,
+        350.85118025450015
+      ],
+      "size": [
+        188.1373046875,
+        46
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SetLatentNoiseMask"
+      },
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 1758
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 1766
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            1760
+          ]
+        }
+      ]
+    },
+    {
+      "id": 781,
+      "type": "DifferentialDiffusion",
+      "pos": [
+        354.31266185435305,
+        77.99999999999999
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "DifferentialDiffusion"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 1761
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            1762
+          ]
+        }
+      ],
+      "widgets_values": [
+        1
+      ],
+      "widgets_values_named": {
+        "strength": 1
+      }
+    },
+    {
+      "id": 782,
+      "type": "INPAINT_ExpandMask",
+      "pos": [
+        304.633394707367,
+        580.4585504790772
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "INPAINT_ExpandMask"
+      },
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 1773
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": [
+            1764,
+            1766
+          ]
+        }
+      ],
+      "widgets_values": [
+        32,
+        15,
+        "gaussian"
+      ],
+      "widgets_values_named": {
+        "grow": 32,
+        "blur": 15,
+        "blur_type": "gaussian"
+      }
+    },
+    {
+      "id": 785,
+      "type": "LoadImage",
+      "pos": [
+        -1.5203199602659545,
+        509.96875
+      ],
+      "size": [
+        256.50964799783713,
+        321.9562855338265
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadImage",
+        "image": "clipspace/clipspace-painted-masked-1796883346728.png"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1774
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            1773
+          ]
+        }
+      ],
+      "widgets_values": [
+        "clipspace/clipspace-painted-masked-1796883346728.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "clipspace/clipspace-painted-masked-1796883346728.png",
+        "upload": "image"
+      }
+    }
+  ],
+  "links": [
+    [
+      13,
+      10,
+      0,
+      11,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      15,
+      11,
+      0,
+      12,
+      0,
+      "LATENT"
+    ],
+    [
+      16,
+      5,
+      0,
+      12,
+      1,
+      "VAE"
+    ],
+    [
+      17,
+      12,
+      0,
+      13,
+      0,
+      "IMAGE"
+    ],
+    [
+      1743,
+      4,
+      0,
+      774,
+      0,
+      "CLIP"
+    ],
+    [
+      1754,
+      2,
+      0,
+      776,
+      0,
+      "MODEL"
+    ],
+    [
+      1755,
+      776,
+      0,
+      11,
+      0,
+      "MODEL"
+    ],
+    [
+      1756,
+      775,
+      0,
+      777,
+      0,
+      "IMAGE"
+    ],
+    [
+      1757,
+      5,
+      0,
+      777,
+      1,
+      "VAE"
+    ],
+    [
+      1758,
+      777,
+      0,
+      779,
+      0,
+      "LATENT"
+    ],
+    [
+      1760,
+      779,
+      0,
+      11,
+      3,
+      "LATENT"
+    ],
+    [
+      1761,
+      1,
+      0,
+      781,
+      0,
+      "MODEL"
+    ],
+    [
+      1762,
+      781,
+      0,
+      2,
+      0,
+      "MODEL"
+    ],
+    [
+      1764,
+      782,
+      0,
+      775,
+      1,
+      "MASK"
+    ],
+    [
+      1766,
+      782,
+      0,
+      779,
+      1,
+      "MASK"
+    ],
+    [
+      1744,
+      5,
+      0,
+      774,
+      2,
+      "VAE"
+    ],
+    [
+      1747,
+      775,
+      0,
+      774,
+      1,
+      "IMAGE"
+    ],
+    [
+      1773,
+      785,
+      1,
+      782,
+      0,
+      "MASK"
+    ],
+    [
+      1774,
+      785,
+      0,
+      775,
+      0,
+      "IMAGE"
+    ],
+    [
+      1775,
+      774,
+      0,
+      11,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      1776,
+      774,
+      0,
+      10,
+      0,
+      "CONDITIONING"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.7616528613952729,
+      "offset": [
+        228.39463795794072,
+        300.3484919694913
+      ]
+    },
+    "frontendVersion": "1.61.13"
+  },
+  "version": 0.4
+}
